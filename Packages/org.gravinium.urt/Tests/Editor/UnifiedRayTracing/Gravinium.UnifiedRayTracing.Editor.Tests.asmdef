@@ -1,0 +1,30 @@
+{
+    "name": "Gravinium.UnifiedRayTracing.Editor.Tests",
+    "rootNamespace": "Gravinium.UnifiedRayTracing.Editor.Tests",
+    "references": [
+        "GUID:d8b63aba1907145bea998dd612889d6b",
+        "GUID:686a925b9562853de8000dc6b370f660",
+        "GUID:e0cd26848372d4e5c891c569017e11f1"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.modules.terrain",
+            "expression": "1.0.0",
+            "define": "ENABLE_TERRAIN_MODULE"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -1,0 +1,17 @@
+{
+    "name":  "org.gravinium.urt",
+    "displayName":  "Gravinium Unified Ray Tracing",
+    "version":  "0.1.0",
+    "unity":  "6000.0",
+    "description":  "Gravinium port of the Unified Ray Tracing library targeting Unity 6.0.",
+    "author": {
+		"name": "Nighthawk",
+		"email": "nighthawkvrc@gmail.com",
+		"url": "https://nighthawk.gravinium.org"
+	},
+    "dependencies":	{
+		"com.unity.burst":  "1.8.20",
+        "com.unity.collections":  "2.4.3",
+		"com.unity.mathematics":  "1.3.2"
+	}
+}
