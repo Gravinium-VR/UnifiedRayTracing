@@ -1,7 +1,7 @@
 {
     "name":  "org.gravinium.urt",
     "displayName":  "Gravinium Unified Ray Tracing",
-    "version":  "0.1.0",
+    "version":  "1.0.0",
     "unity":  "6000.0",
     "description":  "Gravinium port of the Unified Ray Tracing library targeting Unity 6.0.",
     "author": {
