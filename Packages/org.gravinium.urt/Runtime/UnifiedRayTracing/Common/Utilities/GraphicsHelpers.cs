@@ -1,7 +1,10 @@
 using Unity.Mathematics;
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal static class GraphicsHelpers
     {
         static public void CopyBuffer(ComputeShader copyShader, CommandBuffer cmd, GraphicsBuffer src, int srcOffsetInDWords, GraphicsBuffer dst, int dstOffsetInDwords, int sizeInDWords)

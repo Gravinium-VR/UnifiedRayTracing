@@ -3,8 +3,11 @@ using System.IO;
 using System.Runtime.InteropServices;
 using Unity.Mathematics;
 
-namespace UnityEngine.Rendering.RadeonRays
+namespace Gravinium.UnifiedRayTracing.RadeonRays
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     enum IndexFormat { Int32 = 0, Int16 };
 
     internal struct MeshBuildInfo

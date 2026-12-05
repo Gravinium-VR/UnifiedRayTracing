@@ -4,8 +4,11 @@ using System.Runtime.InteropServices;
 using Unity.Mathematics;
 using UnityEngine.Assertions;
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal sealed class AccelStructInstances : IDisposable
     {
         internal AccelStructInstances(GeometryPool geometryPool)

@@ -1,7 +1,10 @@
 using System;
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal static class GeometryPoolConstants
     {
         public const int GeoPoolPosByteSize = 3 * 4;

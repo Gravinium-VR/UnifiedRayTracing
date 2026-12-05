@@ -1,8 +1,11 @@
 using Unity.Mathematics;
 using UnityEngine.Assertions;
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal class ComputeRayTracingShader : IRayTracingShader
     {
         readonly ComputeShader m_Shader;

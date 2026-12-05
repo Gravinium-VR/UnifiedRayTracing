@@ -1,8 +1,11 @@
 
 using System;
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     /// <summary>
     /// Represents errors that can occur during UnifiedRayTracing calls.
     /// </summary>

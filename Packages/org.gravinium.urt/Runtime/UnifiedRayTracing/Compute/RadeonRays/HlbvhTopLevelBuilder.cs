@@ -2,8 +2,11 @@ using System;
 using System.Runtime.InteropServices;
 using Unity.Mathematics;
 
-namespace UnityEngine.Rendering.RadeonRays
+namespace Gravinium.UnifiedRayTracing.RadeonRays
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal struct TopLevelAccelStruct : IDisposable
     {
         public const GraphicsBuffer.Target topLevelBvhTarget = GraphicsBuffer.Target.Structured;

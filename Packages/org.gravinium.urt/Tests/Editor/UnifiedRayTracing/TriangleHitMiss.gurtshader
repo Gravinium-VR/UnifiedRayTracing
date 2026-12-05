@@ -1,0 +1,20 @@
+#include "Packages/org.gravinium.urt/Runtime/UnifiedRayTracing/TraceRayAndQueryHit.hlsl"
+
+UNIFIED_RT_DECLARE_ACCEL_STRUCT(_TestScene);
+RWStructuredBuffer<float> _TestResults;
+
+void RayGenExecute(UnifiedRT::DispatchInfo dispatchInfo)
+{
+    uint index = dispatchInfo.globalThreadIndex;
+
+    UnifiedRT::Ray ray;
+    ray.origin = float3(index == 0 ? 0.0 : 3.0, 0.0, 0.0);
+    ray.direction = float3(0.0, 0.0, 1.0);
+    ray.tMin = 0.001;
+    ray.tMax = 10.0;
+
+    UnifiedRT::Hit hit = UnifiedRT::TraceRayClosestHit(
+        dispatchInfo, UNIFIED_RT_GET_ACCEL_STRUCT(_TestScene), 0xFF, ray, 0);
+
+    _TestResults[index] = hit.IsValid() ? hit.hitDistance : -1.0;
+}

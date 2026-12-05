@@ -4,7 +4,9 @@
     "references": [
         "GUID:d8b63aba1907145bea998dd612889d6b",
         "GUID:686a925b9562853de8000dc6b370f660",
-        "GUID:e0cd26848372d4e5c891c569017e11f1"
+        "GUID:e0cd26848372d4e5c891c569017e11f1",
+        "GUID:27619889b8ba8c24980f49ee34dbb44a",
+        "GUID:0acc523941302664db1f4e527237feb3"
     ],
     "includePlatforms": [
         "Editor"

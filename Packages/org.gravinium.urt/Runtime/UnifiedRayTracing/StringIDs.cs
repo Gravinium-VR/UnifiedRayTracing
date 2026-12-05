@@ -1,6 +1,9 @@
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal static class SID
     {
         public static readonly int _UnifiedRT_Stack = Shader.PropertyToID("_UnifiedRT_Stack");

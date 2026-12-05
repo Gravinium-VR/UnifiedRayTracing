@@ -1,5 +1,8 @@
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal class HardwareRayTracingBackend : IRayTracingBackend
     {
         public HardwareRayTracingBackend(RayTracingResources resources)

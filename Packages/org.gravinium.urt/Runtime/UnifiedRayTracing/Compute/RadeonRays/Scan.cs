@@ -1,6 +1,9 @@
 
-namespace UnityEngine.Rendering.RadeonRays
+namespace Gravinium.UnifiedRayTracing.RadeonRays
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal class Scan
     {
         readonly ComputeShader shaderScan;

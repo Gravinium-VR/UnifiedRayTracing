@@ -3,8 +3,10 @@ using UnityEngine;
 using UnityEditor;
 using UnityEditor.ProjectWindowCallback;
 
-namespace UnityEditor.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing.Editor
 {
+    using UnityEditor;
+
     internal class ShaderTemplates
     {
         internal static readonly Texture2D shaderIcon = EditorGUIUtility.IconContent("d_TextAsset Icon").image as Texture2D;

@@ -1,7 +1,10 @@
 using Unity.Mathematics;
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     /// <summary>
     /// Shader abstraction that is used to bind resources and execute a unified ray tracing shader (.urtshader) on the GPU.
     /// </summary>

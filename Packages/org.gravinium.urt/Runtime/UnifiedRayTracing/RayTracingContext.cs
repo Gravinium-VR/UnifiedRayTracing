@@ -10,8 +10,11 @@ using System;
 using UnityEditor;
 #endif
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     /// <summary>
     /// Specifies what backend to use when creating a <see cref="RayTracingContext"/>.
     /// </summary>

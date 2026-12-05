@@ -1,6 +1,9 @@
 
-namespace UnityEngine.Rendering.RadeonRays
+namespace Gravinium.UnifiedRayTracing.RadeonRays
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal static class Common
     {
         public static uint CeilDivide(uint val, uint div)

@@ -1,8 +1,10 @@
 using UnityEditor.AssetImporters;
 using System.IO;
 
-namespace UnityEditor.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing.Editor
 {
+    using UnityEditor;
+
     [ScriptedImporter(1, "gurtshader")]
     internal class UnifiedRTShaderImporter : ScriptedImporter
     {

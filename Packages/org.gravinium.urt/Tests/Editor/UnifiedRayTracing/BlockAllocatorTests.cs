@@ -4,10 +4,13 @@ using UnityEditor;
 using System.Runtime.InteropServices;
 using Unity.Mathematics;
 using Unity.Collections.LowLevel.Unsafe;
-using UnityEngine.Rendering.RadeonRays;
+using Gravinium.UnifiedRayTracing.RadeonRays;
 
-namespace UnityEngine.Rendering.UnifiedRayTracing.Tests
+namespace Gravinium.UnifiedRayTracing.Editor.Tests
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal class BlockAllocatorTests
     {
         [Test]

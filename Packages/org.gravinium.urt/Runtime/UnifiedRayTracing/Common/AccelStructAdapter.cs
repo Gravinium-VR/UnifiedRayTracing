@@ -11,8 +11,11 @@ using Unity.Collections;
 using UnityEditor;
 #endif
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal sealed class AccelStructAdapter : IDisposable
     {
         private IRayTracingAccelStruct _accelStruct;
@@ -38,7 +41,7 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
                     depthBufferBits = 0,
                     volumeDepth = 1,
                     msaaSamples = 1,
-                    graphicsFormat = Experimental.Rendering.GraphicsFormat.R16_SNorm,
+                    graphicsFormat = UnityEngine.Experimental.Rendering.GraphicsFormat.R16_SNorm,
                     enableRandomWrite = true,
                 });
                 s_EmptyTerrainTexture.Create();
@@ -293,7 +296,7 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
 
         static Texture2D CreateTerrainTexture(short[] heightData, int resolution, byte[] holeData, int holeResolution)
         {
-            var texture = new Texture2D(resolution, resolution, Experimental.Rendering.GraphicsFormat.R16_SNorm, Experimental.Rendering.TextureCreationFlags.None);
+            var texture = new Texture2D(resolution, resolution, UnityEngine.Experimental.Rendering.GraphicsFormat.R16_SNorm, UnityEngine.Experimental.Rendering.TextureCreationFlags.None);
 
             // The Engine's terrain values are always in the range [0-32766].
             // We store them in the range [1-32767] so the shader can uniformly subtract 1/32767
@@ -335,12 +338,12 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
             int atlasW = _maxTerrainResolution;
             int newCount = _terrainCount + 1;
             var newArray = new Texture2DArray(atlasW, atlasW, newCount,
-                Experimental.Rendering.GraphicsFormat.R16_SNorm, Experimental.Rendering.TextureCreationFlags.None);
+                UnityEngine.Experimental.Rendering.GraphicsFormat.R16_SNorm, UnityEngine.Experimental.Rendering.TextureCreationFlags.None);
 
             // Zero-initialize every slot so padding regions are well-defined.
             // Upload one zeroed slice from the CPU and broadcast it to every slot via
             // GPU-local CopyTexture, avoiding an O(N) PCIe transfer per grow.
-            var zeroSlice = new Texture2D(atlasW, atlasW, Experimental.Rendering.GraphicsFormat.R16_SNorm, Experimental.Rendering.TextureCreationFlags.None);
+            var zeroSlice = new Texture2D(atlasW, atlasW, UnityEngine.Experimental.Rendering.GraphicsFormat.R16_SNorm, UnityEngine.Experimental.Rendering.TextureCreationFlags.None);
             var zeros = new NativeArray<short>(atlasW * atlasW, Allocator.Temp, NativeArrayOptions.ClearMemory);
             zeroSlice.SetPixelData(zeros, 0);
             zeroSlice.Apply(updateMipmaps: false, makeNoLongerReadable: true);

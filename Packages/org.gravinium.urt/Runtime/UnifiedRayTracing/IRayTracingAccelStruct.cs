@@ -1,7 +1,10 @@
 using System;
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     /// <summary>
     /// Parameters used to configure the creation of mesh instances that are part of a <see cref="IRayTracingAccelStruct"/>.
     /// </summary>

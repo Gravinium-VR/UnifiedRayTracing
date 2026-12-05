@@ -6,8 +6,11 @@ using UnityEngine.Assertions;
 // This file is a fork of the GeometryPool used by the GPU Driven Pipeline
 // TODO: remove that file and use GeometryPool v2 (written in C++)
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     // Initial description of geometry pool, contains memory limits to hold cluster / index & vertex data.
 
     internal struct GeometryPoolDesc
@@ -361,7 +364,7 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
         private void DeallocateGeometrySlot(int geoSlotHandle)
         {
             var geoSlot = m_GeoSlots[geoSlotHandle];
-            Assertions.Assert.IsTrue(geoSlot.valid);
+            UnityEngine.Assertions.Assert.IsTrue(geoSlot.valid);
             --geoSlot.refCount;
             if (geoSlot.refCount == 0)
             {
@@ -385,8 +388,8 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
             if (m_MeshHashToGeoSlot.TryGetValue(meshHash, out allocationHandle))
             {
                 var geoSlot = m_GeoSlots[allocationHandle];
-                Assertions.Assert.IsTrue(geoSlot.hash == meshHash);
-                Assertions.Assert.IsTrue(geoSlot.meshChunkTableAlloc.block.count == mesh.subMeshCount);
+                UnityEngine.Assertions.Assert.IsTrue(geoSlot.hash == meshHash);
+                UnityEngine.Assertions.Assert.IsTrue(geoSlot.meshChunkTableAlloc.block.count == mesh.subMeshCount);
 
                 ++geoSlot.refCount;
                 m_GeoSlots[allocationHandle] = geoSlot;
@@ -460,7 +463,7 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
             {
                 allocationHandle = m_FreeGeoSlots[m_FreeGeoSlots.Length - 1];
                 m_FreeGeoSlots.RemoveAtSwapBack(m_FreeGeoSlots.Length - 1);
-                Assertions.Assert.IsTrue(!m_GeoSlots[allocationHandle].valid);
+                UnityEngine.Assertions.Assert.IsTrue(!m_GeoSlots[allocationHandle].valid);
                 m_GeoSlots[allocationHandle] = newSlot;
             }
 
@@ -510,10 +513,10 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
         public GeometrySlot GetEntryGeomAllocation(GeometryPoolHandle handle)
         {
             var slot = m_GeoPoolEntrySlots[handle.index];
-            Assertions.Assert.IsTrue(slot.valid);
+            UnityEngine.Assertions.Assert.IsTrue(slot.valid);
 
             var geoSlot = m_GeoSlots[slot.geoSlotHandle];
-            Assertions.Assert.IsTrue(geoSlot.valid);
+            UnityEngine.Assertions.Assert.IsTrue(geoSlot.valid);
 
             return geoSlot;
         }
@@ -535,7 +538,7 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
             {
                 //Load index buffer
                 GraphicsBuffer buffer = LoadIndexBuffer(mesh);
-                Assertions.Assert.IsTrue((buffer.target & GraphicsBuffer.Target.Raw) != 0);
+                UnityEngine.Assertions.Assert.IsTrue((buffer.target & GraphicsBuffer.Target.Raw) != 0);
 
                 // Load attribute buffers
                 VertexBufferAttribInfo posAttrib;
@@ -653,10 +656,10 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
             if (m_GeoPoolEntryHashToSlot.TryGetValue(geoPoolEntryHash, out outHandle))
             {
                 GeoPoolEntrySlot geoPoolEntrySlot = m_GeoPoolEntrySlots[outHandle.index];
-                Assertions.Assert.IsTrue(geoPoolEntrySlot.hash == geoPoolEntryHash);
+                UnityEngine.Assertions.Assert.IsTrue(geoPoolEntrySlot.hash == geoPoolEntryHash);
 
                 GeometrySlot geoSlot = m_GeoSlots[geoPoolEntrySlot.geoSlotHandle];
-                Assertions.Assert.IsTrue(geoSlot.hash == (uint)mesh.GetHashCode());
+                UnityEngine.Assertions.Assert.IsTrue(geoSlot.hash == (uint)mesh.GetHashCode());
 
                 ++geoPoolEntrySlot.refCount;
                 m_GeoPoolEntrySlots[outHandle.index] = geoPoolEntrySlot;
@@ -699,7 +702,7 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
             {
                 outHandle = m_FreeGeoPoolEntrySlots[m_FreeGeoPoolEntrySlots.Length - 1];
                 m_FreeGeoPoolEntrySlots.RemoveAtSwapBack(m_FreeGeoPoolEntrySlots.Length - 1);
-                Assertions.Assert.IsTrue(!m_GeoPoolEntrySlots[outHandle.index].valid);
+                UnityEngine.Assertions.Assert.IsTrue(!m_GeoPoolEntrySlots[outHandle.index].valid);
                 m_GeoPoolEntrySlots[outHandle.index] = newSlot;
             }
 
@@ -712,7 +715,7 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
         public void Unregister(GeometryPoolHandle handle)
         {
             var slot = m_GeoPoolEntrySlots[handle.index];
-            Assertions.Assert.IsTrue(slot.valid);
+            UnityEngine.Assertions.Assert.IsTrue(slot.valid);
             DeallocateGeoPoolEntrySlot(handle);
         }
 
@@ -758,7 +761,7 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
             output.buffer = mesh.GetVertexBuffer(stream);
             m_InputBufferReferences.Add(output.buffer);
 
-            Assertions.Assert.IsTrue((output.buffer.target & GraphicsBuffer.Target.Raw) != 0);
+            UnityEngine.Assertions.Assert.IsTrue((output.buffer.target & GraphicsBuffer.Target.Raw) != 0);
         }
 
         private CommandBuffer AllocateCommandBuffer()
@@ -785,8 +788,8 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
             if (location.block.count == 0)
                 return;
 
-            Assertions.Assert.IsTrue(indexCount <= location.block.count);
-            Assertions.Assert.IsTrue(outputOffset < location.block.count);
+            UnityEngine.Assertions.Assert.IsTrue(indexCount <= location.block.count);
+            UnityEngine.Assertions.Assert.IsTrue(outputOffset < location.block.count);
             cmdBuffer.SetComputeIntParam(m_GeometryPoolKernelsCS, GeoPoolShaderIDs._InputIBBaseOffset, inputOffset);
             cmdBuffer.SetComputeIntParam(m_GeometryPoolKernelsCS, GeoPoolShaderIDs._InputIBCount, indexCount);
             cmdBuffer.SetComputeIntParam(m_GeometryPoolKernelsCS, GeoPoolShaderIDs._InputFirstVertex, firstVertex);

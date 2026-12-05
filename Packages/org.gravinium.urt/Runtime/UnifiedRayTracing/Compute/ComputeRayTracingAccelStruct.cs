@@ -1,14 +1,17 @@
 using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine.Assertions;
-using UnityEngine.Rendering.RadeonRays;
+using Gravinium.UnifiedRayTracing.RadeonRays;
 
 #if UNITY_EDITOR
 using UnityEditor.Embree;
 #endif
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal class ComputeRayTracingAccelStruct : IRayTracingAccelStruct
     {
         internal ComputeRayTracingAccelStruct(
@@ -78,6 +81,10 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
             Utils.CheckArg(meshInstance.mesh.HasVertexAttribute(VertexAttribute.Position), "Cant use a mesh buffer that has no positions.");
             Utils.CheckArgRange(meshInstance.subMeshIndex, 0, meshInstance.mesh.subMeshCount, "meshInstance.subMeshIndex");
 
+            if (meshInstance.mesh.GetIndexCount(meshInstance.subMeshIndex) < 3)
+                throw new System.ArgumentException(
+                    "The mesh submesh must contain at least one triangle.", nameof(meshInstance));
+            
             var blas = GetOrAllocateMeshBlas(meshInstance.mesh, meshInstance.subMeshIndex);
             blas.IncRef();
 
@@ -101,7 +108,8 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
         public int AddInstance(ProceduralInstanceDesc proceduralInstance)
         {
             Utils.CheckArgIsNotNull(proceduralInstance.aabbBuffer, "proceduralInstance.aabbBuffer");
-            Utils.CheckArg(proceduralInstance.aabbCount > 0, "proceduralInstance.aabbCount must be greater than zero.");
+            if (proceduralInstance.aabbCount == 0)
+                throw new System.ArgumentException("Provide at least one AABB.", nameof(proceduralInstance));
 
             var blas = AllocateProceduralBlas(proceduralInstance.aabbBuffer, proceduralInstance.aabbCount);
             FreeTopLevelAccelStruct();
@@ -637,7 +645,7 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
             GpuBvhPrimitiveDescriptor[] prims = GetPrimitiveAabbsForCpuBuild(blas);
 
             var options = ConvertFlagsToCpuBuild(m_BuildFlags, false);
-            var bvhBlob = GpuBvh.Build(options, prims);
+            var bvhBlob = CpuBvhBuilder.Build(options, prims);
             var internalNodeCount = bvhBlob[0];
             var leafNodeCount = bvhBlob[1];
             var bvhSizeInDwords = RadeonRaysAPI.BvhInternalNodeSizeInDwords() * ((int)internalNodeCount + 1);
@@ -725,7 +733,7 @@ namespace UnityEngine.Rendering.UnifiedRayTracing
             {
                 var options = ConvertFlagsToCpuBuild(m_BuildFlags, true);
 
-                var bvhBlob = GpuBvh.Build(options, prims);
+                var bvhBlob = CpuBvhBuilder.Build(options, prims);
                 var bvhSizeInDwords = bvhBlob.Length;
                 var result = m_RadeonRaysAPI.CreateSceneAccelStructBuffers(m_BlasInternalNodesBuffer, (uint)bvhSizeInDwords, radeonRaysInstances);
                 cmd.SetBufferData(result.topLevelBvh, bvhBlob);

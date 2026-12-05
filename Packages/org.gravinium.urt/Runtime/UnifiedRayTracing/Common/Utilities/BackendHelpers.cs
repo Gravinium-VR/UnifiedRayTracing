@@ -1,7 +1,10 @@
 using System;
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     /// <summary>
     /// Helper functions for querying the shader type and filename for a given backend.
     /// </summary>

@@ -6,22 +6,20 @@ using System;
 using UnityEditor;
 #endif
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     /// <summary>
     /// Resource class that handles the serialization of UnifiedRayTracing's utility shaders in projects using a Scriptable Render Pipeline.
     /// </summary>
     /// <remarks>
     /// This class is used internally by <see cref="RayTracingResources.LoadFromRenderPipelineResources"/>
     /// </remarks>
-    [Scripting.APIUpdating.MovedFrom(
-        autoUpdateAPI: true,
-        sourceNamespace: "UnityEngine.Rendering.UnifiedRayTracing",
-        sourceAssembly: "Unity.Rendering.LightTransport.Runtime"
-    )]
     [Serializable]
     [SupportedOnRenderPipeline()]
-    [Categorization.CategoryInfo(Name = "R: Unified Ray Tracing", Order = 1000), HideInInspector]
+    [UnityEngine.Categorization.CategoryInfo(Name = "R: Unified Ray Tracing", Order = 1000), HideInInspector]
     public sealed class RayTracingRenderPipelineResources : IRenderPipelineResources
     {
         [SerializeField, HideInInspector] int m_Version = 1;

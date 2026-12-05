@@ -4,8 +4,11 @@ using System.Runtime.InteropServices;
 using Unity.Mathematics;
 using UnityEngine.Assertions;
 
-namespace UnityEngine.Rendering.RadeonRays
+namespace Gravinium.UnifiedRayTracing.RadeonRays
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
 
     internal struct AABB
     {

@@ -4,8 +4,11 @@ using System.Runtime.InteropServices;
 using Unity.Collections;
 using UnityEngine.Assertions;
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal sealed class PersistentGpuArray<Tstruct> : IDisposable
         where Tstruct : struct
     {

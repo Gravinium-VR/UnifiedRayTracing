@@ -1,7 +1,10 @@
 using System;
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal interface IRayTracingBackend
     {
         IRayTracingShader CreateRayTracingShader(

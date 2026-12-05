@@ -2,8 +2,11 @@
 using System;
 using System.Diagnostics;
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal static class Utils
     {
         public static void Destroy(UnityEngine.Object obj)

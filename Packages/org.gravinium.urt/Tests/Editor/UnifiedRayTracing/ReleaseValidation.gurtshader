@@ -1,0 +1,36 @@
+#include "Packages/org.gravinium.urt/Runtime/UnifiedRayTracing/TraceRayAndQueryHit.hlsl"
+
+UNIFIED_RT_DECLARE_ACCEL_STRUCT(_TestScene);
+
+// x: origin X
+// y: tMax
+// z: instance mask
+// w: any-hit mode
+StructuredBuffer<float4> _ValidationRays;
+// x: distance or any-hit result
+// y: instance ID or -1
+RWStructuredBuffer<float2> _ValidationResults;
+
+void RayGenExecute(UnifiedRT::DispatchInfo dispatchInfo)
+{
+    uint index = dispatchInfo.globalThreadIndex;
+    float4 input = _ValidationRays[index];
+    uint mask = (uint)input.z;
+
+    UnifiedRT::Ray ray;
+    ray.origin = float3(input.x, 0.0, 0.0);
+    ray.direction = float3(0.0, 0.0, 1.0);
+    ray.tMin = 0.001;
+    ray.tMax = input.y;
+
+    UnifiedRT::RayTracingAccelStruct scene = UNIFIED_RT_GET_ACCEL_STRUCT(_TestScene);
+    if (input.w != 0.0)
+    {
+        bool blocked = UnifiedRT::TraceRayAnyHit(dispatchInfo, scene, mask, ray, 0);
+        _ValidationResults[index] = float2(blocked ? 1.0 : 0.0, -1.0);
+        return;
+    }
+
+    UnifiedRT::Hit hit = UnifiedRT::TraceRayClosestHit(dispatchInfo, scene, mask, ray, 0);
+    _ValidationResults[index] = hit.IsValid() ? float2(hit.hitDistance, (float)hit.instanceID) : float2(-1.0, -1.0);
+}

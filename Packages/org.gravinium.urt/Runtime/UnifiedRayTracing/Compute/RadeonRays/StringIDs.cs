@@ -1,6 +1,9 @@
 
-namespace UnityEngine.Rendering.RadeonRays
+namespace Gravinium.UnifiedRayTracing.RadeonRays
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal static class SID
     {
         public static readonly int g_input_aabbs = Shader.PropertyToID("g_input_aabbs");

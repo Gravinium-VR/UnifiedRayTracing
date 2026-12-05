@@ -1,10 +1,13 @@
 using System;
 using Unity.Collections.LowLevel.Unsafe;
 using Unity.Mathematics;
-using UnityEngine.Rendering.RadeonRays;
+using Gravinium.UnifiedRayTracing.RadeonRays;
 
-namespace UnityEngine.Rendering.UnifiedRayTracing
+namespace Gravinium.UnifiedRayTracing
 {
+    using UnityEngine;
+    using UnityEngine.Rendering;
+
     internal struct VertexBufferChunk
     {
         public GraphicsBuffer vertices;
