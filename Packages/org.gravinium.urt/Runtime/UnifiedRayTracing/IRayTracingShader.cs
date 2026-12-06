@@ -6,7 +6,7 @@ namespace Gravinium.UnifiedRayTracing
     using UnityEngine.Rendering;
 
     /// <summary>
-    /// Shader abstraction that is used to bind resources and execute a unified ray tracing shader (.urtshader) on the GPU.
+    /// Shader abstraction that is used to bind resources and execute a unified ray tracing shader (.gurtshader) on the GPU.
     /// </summary>
     /// <remarks>
     /// It can be created by calling <see cref="RayTracingContext.CreateRayTracingShader"/>, <see cref="RayTracingContext.LoadRayTracingShader"/> or <see cref="RayTracingContext.LoadRayTracingShaderFromAssetBundle"/>.

@@ -135,14 +135,14 @@ namespace Gravinium.UnifiedRayTracing
 
 #if UNITY_EDITOR
         /// <summary>
-        /// Creates a unified ray tracing shader from .urtshader asset file.
+        /// Creates a unified ray tracing shader from .gurtshader asset file.
         /// </summary>
         /// <remarks>
         /// - This API works only in the Unity Editor, not at runtime.
-        /// - The path must be relative to the project folder, for example: "Assets/Stuff/myshader.urtshader".
-        /// - A .urtshader asset file is imported in the Editor as 2 shaders: a ComputeShader and a RayTracingShader. LoadRayTracingShader loads the one relevant one depending on the RayTracingContext's backend.
+        /// - The path must be relative to the project folder, for example: "Assets/Stuff/myshader.gurtshader".
+        /// - A .gurtshader asset file is imported in the Editor as 2 shaders: a ComputeShader and a RayTracingShader. LoadRayTracingShader loads the one relevant one depending on the RayTracingContext's backend.
         /// </remarks>
-        /// <param name="fileName">Path to the .urtshader shader asset file to load.</param>
+        /// <param name="fileName">Path to the .gurtshader shader asset file to load.</param>
         /// <returns>The unified ray tracing shader.</returns>
         public IRayTracingShader LoadRayTracingShader(string fileName)
         {
@@ -156,7 +156,7 @@ namespace Gravinium.UnifiedRayTracing
         /// Creates a unified ray tracing shader from an AssetBundle.
         /// </summary>
         /// <param name="assetBundle">The AssetBundle.</param>
-        /// <param name="name">The asset name with the .urtshader extension included.</param>
+        /// <param name="name">The asset name with the .gurtshader extension included.</param>
         /// <returns>The unified ray tracing shader.</returns>
         public IRayTracingShader LoadRayTracingShaderFromAssetBundle(AssetBundle assetBundle, string name)
         {
