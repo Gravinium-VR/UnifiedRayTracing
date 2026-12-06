@@ -39,7 +39,7 @@ namespace Gravinium.UnifiedRayTracing
         ComputeShader m_CopyBuffer;
 
 #if INCLUDE_COMPUTE_BACKEND
-        [SerializeField, ResourcePath("Runtime/UnifiedRayTracing/Compute/RadeonRays/kernels/copyPositions.compute")]
+        [SerializeField, ResourcePath("Runtime/UnifiedRayTracing/Compute/RadeonRays/kernels/CopyPositions.compute")]
         ComputeShader m_CopyPositions;
 
         [SerializeField, ResourcePath("Runtime/UnifiedRayTracing/Compute/RadeonRays/kernels/bit_histogram.compute")]
